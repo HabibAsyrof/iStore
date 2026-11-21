@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\cr;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -14,7 +13,7 @@ class adminController extends Controller
     public function index()
     {
         $data = User::all();
-        return view('dashboard.CRUD.create', compact('data'));
+        return view('dashboard.CRUD.index', compact('data'));
     }
 
     /**
@@ -30,38 +29,48 @@ class adminController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $user = [
+            'name' => $request->name,
+            'phone' => $request->phone,
+            'email' => $request->email,
+            // 'email_verified_at' => $request->verifikasi_email,
+            'password' => $request->password
+        ];
+        User::create($user);
+        return redirect()->route('admin.index')->with('success', 'User berhasil ditambahkan.');
     }
 
     /**
      * Display the specified resource.
      */
-    // public function show(cr $cr)
-    // {
-    //     //
-    // }
+    public function show()
+    {
+        //
+    }
 
-    // /**
-    //  * Show the form for editing the specified resource.
-    //  */
-    // public function edit(cr $cr)
-    // {
-    //     //
-    // }
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit()
+    {
+        //
+    }
 
-    // /**
-    //  * Update the specified resource in storage.
-    //  */
-    // public function update(Request $request, cr $cr)
-    // {
-    //     //
-    // }
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update()
+    {
+        //
+    }
 
-    // /**
-    //  * Remove the specified resource from storage.
-    //  */
-    // public function destroy(cr $cr)
-    // {
-    //     //
-    // }
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(String $id)
+    {
+        $user = User::findOrFail($id);
+        $user->delete();
+        return redirect()->route('admin.index');
+    }
 }

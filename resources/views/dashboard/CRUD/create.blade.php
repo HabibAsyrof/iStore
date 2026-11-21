@@ -1,66 +1,108 @@
-@extends('dashboard.layouts.app')
+ @extends('dashboard.layouts.app')
+
 @section('content')
-     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3>Data Users</h3>
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-md-9">
 
-            <a href="{{ route('admin.create') }}" class="btn btn-primary">
-                + Tambah User
-            </a>
-        </div>
+            {{-- Header --}}
+            <div class="mb-4">
+                <h3 class="fw-bold mb-1">Tambah User</h3>
+                <p class="text-muted mb-0">Silakan lengkapi formulir untuk menambahkan user baru.</p>
+            </div>
 
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-bordered table-striped table-hover align-middle">
-                        <thead class="table-dark">
-                            <tr>
-                                <th width="60">No</th>
-                                <th>Nama</th>
-                                <th>Email</th>
-                                <th>Password</th>
-                                <th width="180" class="text-center">Action</th>
-                            </tr>
-                        </thead>
+            {{-- Form Card --}}
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-4">
 
-                        <tbody>
-                            @forelse ($data as $item)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td>{{ $item->name }}</td>
-                                    <td>{{ $item->email }}</td>
-                                    <td>********</td>
+                    <form action="{{ route('admin.store') }}" method="POST">
+                        @csrf
 
-                                    <td class="text-center">
-                                        <a href=""
-                                            class="btn btn-warning btn-sm">
-                                            Edit
-                                        </a>
+                        {{-- Name --}}
+                        <div class="mb-3">
+                            <label for="name" class="form-label fw-semibold">
+                                Nama Lengkap
+                            </label>
+                            <input
+                                type="text"
+                                name="name"
+                                id="name"
+                                class="form-control"
+                                placeholder="Masukkan nama lengkap"
+                                value="{{ old('name') }}"
+                                required
+                            >
+                        </div>
 
-                                        <form action=""
-                                            method="POST" class="d-inline">
-                                            @csrf
-                                            @method('DELETE')
+                        {{-- Phone Number --}}
+                        <div class="mb-3">
+                            <label for="phone_number" class="form-label fw-semibold">
+                                Nomor Telepon
+                            </label>
+                            <input
+                                type="tel"
+                                name="phone_number"
+                                id="phone_number"
+                                class="form-control"
+                                placeholder="Contoh: 081234567890"
+                                value="{{ old('phone_number') }}"
+                                required
+                            >
+                        </div>
 
-                                            <button type="submit"
-                                                class="btn btn-danger btn-sm"
-                                                onclick="return confirm('Yakin ingin menghapus user ini?')">
-                                                Delete
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted">
-                                        Belum ada data user.
-                                    </td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                        {{-- Email --}}
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="email"
+                                class="form-control"
+                                placeholder="contoh@email.com"
+                                value="{{ old('email') }}"
+                                required
+                            >
+                        </div>
+
+                        {{-- Password --}}
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">
+                                Password
+                            </label>
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                class="form-control"
+                                placeholder="Masukkan password"
+                                required
+                            >
+                            <small class="text-muted">
+                                Gunakan password yang kuat dan mudah dikelola.
+                            </small>
+                        </div>
+
+                        <hr class="text-muted">
+
+                        {{-- Buttons --}}
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ route('admin.index') }}" class="btn btn-light border px-4">
+                                Kembali
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="bi bi-save me-1"></i>
+                                Simpan User
+                            </button>
+                        </div>
+
+                    </form>
                 </div>
             </div>
+
         </div>
     </div>
+</div>
 @endsection
