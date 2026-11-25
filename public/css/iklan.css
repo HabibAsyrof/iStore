@@ -1,0 +1,509 @@
+
+/* =========================
+   PAGE HEADER
+========================= */
+.iklan-wrapper {
+    padding: 25px;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h3 {
+    font-size: 25px;
+    font-weight: 700;
+    color: #f8f9fa;
+    margin-bottom: 7px;
+}
+
+.page-header p {
+    color: #adb5bd;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =========================
+   CARD
+========================= */
+.iklan-card {
+    background: #ffffff !important;
+    color: #343a40 !important;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e9ecef;
+}
+
+.iklan-card-header {
+    background: #ffffff !important;
+    padding: 22px 25px;
+    border-bottom: 1px solid #eeeeee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.iklan-card-header h5 {
+    color: #343a40 !important;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.iklan-card-header small {
+    color: #888 !important;
+}
+
+.iklan-count {
+    background: #e8efff;
+    color: #4361ee;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================
+   TABLE
+========================= */
+.iklan-card .table {
+    width: 100%;
+    margin-bottom: 0;
+    background: #ffffff !important;
+    color: #495057 !important;
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #495057;
+    --bs-table-hover-bg: #f8faff;
+    --bs-table-hover-color: #343a40;
+}
+
+.iklan-card .table thead th {
+    background: #f8f9fc !important;
+    color: #6c757d !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eeeeee;
+    white-space: nowrap;
+}
+
+.iklan-card .table tbody tr,
+.iklan-card .table tbody td {
+    background-color: #ffffff !important;
+    color: #495057 !important;
+}
+
+.iklan-card .table tbody td {
+    padding: 18px 20px;
+    vertical-align: middle;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.iklan-card .table tbody tr:hover td {
+    background-color: #f8faff !important;
+}
+
+/* =========================
+   IMAGE
+========================= */
+.iklan-image {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eeeeee;
+    background: #f5f5f5;
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+.iklan-description {
+    max-width: 450px;
+    line-height: 1.6;
+    color: #495057 !important;
+}
+
+/* =========================
+   NUMBER
+========================= */
+.number-badge {
+    display: inline-block;
+    background: #edf2ff;
+    color: #4361ee !important;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.iklan-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.btn-edit {
+    background: #fff3cd;
+    color: #997404 !important;
+}
+
+.btn-edit:hover {
+    background: #ffc107;
+    color: #ffffff !important;
+}
+
+.btn-delete {
+    background: #fce4e4;
+    color: #dc3545 !important;
+}
+
+.btn-delete:hover {
+    background: #dc3545;
+    color: #ffffff !important;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px !important;
+    background: #ffffff !important;
+    color: #999 !important;
+}
+
+.empty-state i {
+    color: #ced4da;
+    margin-bottom: 15px;
+}
+
+.empty-state h6 {
+    color: #495057 !important;
+    font-weight: 700;
+}
+
+.empty-state p {
+    color: #999 !important;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .iklan-wrapper {
+        padding: 15px;
+    }
+
+    .iklan-card-header {
+        padding: 16px;
+    }
+
+    .iklan-card .table thead th,
+    .iklan-card .table tbody td {
+        padding: 12px;
+    }
+
+    .iklan-actions {
+        justify-content: flex-start;
+    }
+}
+
+
+
+/* ==================================
+   THEME SUPPORT - LIGHT MODE
+================================== */
+
+.iklan-card {
+    background-color: #ffffff;
+    color: #343a40;
+}
+
+.iklan-card-header {
+    background-color: #ffffff;
+}
+
+.iklan-card-header h5 {
+    color: #343a40;
+}
+
+.iklan-card-header small {
+    color: #888;
+}
+
+.iklan-card .table {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #495057;
+    --bs-table-hover-bg: #f8faff;
+    --bs-table-hover-color: #343a40;
+
+    background-color: #ffffff;
+    color: #495057;
+}
+
+.iklan-card .table thead th {
+    background-color: #f8f9fc;
+    color: #6c757d;
+}
+
+.iklan-card .table tbody td {
+    color: #495057;
+}
+
+.iklan-description {
+    color: #495057;
+}
+
+
+/* ==================================
+   THEME SUPPORT - DARK MODE
+================================== */
+
+[data-bs-theme="dark"] .iklan-card {
+    background-color: #343a40 !important;
+    color: #f8f9fa !important;
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .iklan-card-header {
+    background-color: #343a40 !important;
+    border-bottom-color: #495057;
+}
+
+[data-bs-theme="dark"] .iklan-card-header h5 {
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .iklan-card-header small {
+    color: #adb5bd !important;
+}
+
+[data-bs-theme="dark"] .iklan-card .table {
+    --bs-table-bg: #343a40;
+    --bs-table-color: #e9ecef;
+    --bs-table-hover-bg: #414850;
+    --bs-table-hover-color: #ffffff;
+
+    background-color: #343a40 !important;
+    color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .iklan-card .table thead th {
+    background-color: #2b3035 !important;
+    color: #adb5bd !important;
+    border-bottom-color: #495057;
+}
+
+[data-bs-theme="dark"] .iklan-card .table tbody tr,
+[data-bs-theme="dark"] .iklan-card .table tbody td {
+    background-color: #343a40 !important;
+    color: #e9ecef !important;
+    border-bottom-color: #495057;
+}
+
+[data-bs-theme="dark"] .iklan-card .table tbody tr:hover td {
+    background-color: #414850 !important;
+}
+
+[data-bs-theme="dark"] .iklan-description {
+    color: #e9ecef !important;
+}
+
+[data-bs-theme="dark"] .empty-state {
+    background-color: #343a40 !important;
+    color: #adb5bd !important;
+}
+
+[data-bs-theme="dark"] .empty-state h6 {
+    color: #f8f9fa !important;
+}
+ 
+
+/* HEADER ACTIONS */
+.iklan-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* BUTTON TAMBAH IKLAN */
+.btn-add-iklan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-add-iklan:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 576px) {
+    .iklan-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .iklan-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* =========================
+   EDIT FORM
+========================= */
+.iklan-form-body {
+    padding: 25px;
+}
+
+.iklan-form-label {
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 8px;
+}
+
+.iklan-preview-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+    min-height: 150px;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px dashed #ced4da;
+    border-radius: 10px;
+    background-color: #f8f9fc;
+}
+
+.iklan-preview-image {
+    max-width: 320px;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.iklan-preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #adb5bd;
+    font-size: 13px;
+}
+
+.iklan-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eeeeee;
+}
+
+.btn-back-iklan,
+.btn-cancel-iklan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: #f1f3f5;
+    color: #495057 !important;
+    text-decoration: none !important;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-back-iklan:hover,
+.btn-cancel-iklan:hover {
+    background-color: #e9ecef;
+    color: #212529 !important;
+}
+
+.btn-save-iklan {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-save-iklan:hover {
+    background-color: #1d4ed8;
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"] .iklan-form-label {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .iklan-preview-box {
+    background-color: #2b3035;
+    border-color: #495057;
+}
+
+[data-bs-theme="dark"] .iklan-form-actions {
+    border-top-color: #495057;
+}
+
+[data-bs-theme="dark"] .btn-back-iklan,
+[data-bs-theme="dark"] .btn-cancel-iklan {
+    background-color: #495057;
+    color: #f8f9fa !important;
+}
+
+[data-bs-theme="dark"] .btn-back-iklan:hover,
+[data-bs-theme="dark"] .btn-cancel-iklan:hover {
+    background-color: #5c636a;
+    color: #ffffff !important;
+}

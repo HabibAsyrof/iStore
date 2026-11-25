@@ -319,16 +319,33 @@
                           <a href="#" class="nav-link active">
                               <i class="fa-solid fa-globe"></i>
                               <p>
-                                  Frontend
+                                  Public
                                   <i class="nav-arrow bi bi-chevron-right"></i>
                               </p>
                           </a>
                           <ul class="nav nav-treeview">
-                              <li class="nav-item">
-                                  <a href="./index.html" class="nav-link active">
+                              <li class="nav-item {{ request()->routeIs('iklan.*') ? 'menu-open' : '' }}">
+                                  <a href="#" class="nav-link {{ request()->routeIs('iklan.*') ? 'active' : '' }}">
                                       <i class="fa-solid fa-rectangle-ad"></i>
-                                      <p>Iklan</p>
+                                      <p>
+                                          Iklan
+                                          <i class="nav-arrow bi bi-chevron-right"></i>
+                                      </p>
                                   </a>
+                                  <ul class="nav nav-treeview ps-3">
+                                      <li class="nav-item">
+                                          <a href="{{ route('iklan.index') }}" class="nav-link {{ request()->routeIs('iklan.index') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-eye"></i>
+                                              <p>View Iklan</p>
+                                          </a>
+                                      </li>
+                                      <li class="nav-item">
+                                          <a href="{{ route('iklan.create') }}" class="nav-link {{ request()->routeIs('iklan.create') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-plus"></i>
+                                              <p>Create Iklan</p>
+                                          </a>
+                                      </li>
+                                  </ul>
                               </li>
                               <li class="nav-item">
                                   <a href="./index2.html" class="nav-link">
@@ -355,8 +372,8 @@
                           <ul class="nav nav-treeview">
                               <li class="nav-item">
                                   <a href="./index.html" class="nav-link active">
-                                      <i class="nav-icon bi bi-circle"></i>
-                                      <p>Dashboard v1</p>
+                                      <i class="fa-solid fa-user"></i>
+                                      <p>Daftar User</p>
                                   </a>
                               </li>
                               <li class="nav-item">
