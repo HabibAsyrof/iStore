@@ -6,9 +6,8 @@ use App\Http\Controllers\IklanController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function(){
-    return view('public.index');
-});
+Route::get('/', [FrontendController::class, 'index']);
 Route::resource('admin', adminController::class);
 Route::resource('frontend', FrontendController::class);
 Route::resource('iklan', IklanController::class);
+Route::get('/iklan/pantek', [IklanController::class, 'pantek']);

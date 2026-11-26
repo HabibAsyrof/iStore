@@ -1,9 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
-
+use App\Models\Iklan;
 class FrontendController extends Controller
 {
     /**
@@ -11,7 +10,8 @@ class FrontendController extends Controller
      */
     public function index()
     {
-        return view('public.index');
+        $iklan = Iklan::all();
+        return view('public.index', compact('iklan'));
     }
 
     /**

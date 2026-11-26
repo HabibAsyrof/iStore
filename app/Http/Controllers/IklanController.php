@@ -16,6 +16,7 @@ class IklanController extends Controller
         $iklan = Iklan::all();
         return view('admin.iklan.index', compact('iklan'));
     }
+    
 
     /**
      * Show the form for creating a new resource.
