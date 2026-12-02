@@ -14,7 +14,7 @@
                   </li>
 
                   <li class="nav-item d-none d-md-block">
-                      <a href="./index.html" class="nav-link">
+                      <a href="{{ url('/') }}" class="nav-link">
                           <i class="bi bi-grid-1x2 me-1" aria-hidden="true"></i>
                           Live preview
                       </a>
@@ -234,42 +234,28 @@
                   <!--begin::User Menu Dropdown-->
                   <li class="nav-item dropdown user-menu">
                       <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                          <img src="./dist/assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
-                              alt="Alexander Pierce" />
-                          <span class="d-none d-xl-inline">Alexander Pierce</span>
+                          <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="user-image rounded-circle shadow"
+                              alt="Admin Avatar" />
+                          <span class="d-none d-xl-inline">{{ auth()->user()->name ?? 'Admin iStore' }}</span>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                           <!--begin::User Image-->
                           <li class="user-header text-bg-primary">
-                              <img src="./dist/assets/img/user2-160x160.jpg" class="rounded-circle shadow"
-                                  alt="Alexander Pierce" />
+                              <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="rounded-circle shadow"
+                                  alt="Admin Avatar" />
                               <p>
-                                  Alexander Pierce - Web Developer
-                                  <small>Member since Nov. 2023</small>
+                                  {{ auth()->user()->name ?? 'Admin iStore' }}
+                                  <small>{{ auth()->user()->email ?? 'Administrator' }}</small>
                               </p>
                           </li>
                           <!--end::User Image-->
-                          <!--begin::Menu Body-->
-                          <li class="user-body">
-                              <!--begin::Row-->
-                              <div class="row">
-                                  <div class="col-4 text-center">
-                                      <a href="#">Followers</a>
-                                  </div>
-                                  <div class="col-4 text-center">
-                                      <a href="#">Sales</a>
-                                  </div>
-                                  <div class="col-4 text-center">
-                                      <a href="#">Friends</a>
-                                  </div>
-                              </div>
-                              <!--end::Row-->
-                          </li>
-                          <!--end::Menu Body-->
                           <!--begin::Menu Footer-->
-                          <li class="user-footer">
-                              <a href="#" class="btn btn-outline-secondary">Profile</a>
-                              <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                          <li class="user-footer d-flex justify-content-between align-items-center">
+                              <a href="{{ url('/') }}" class="btn btn-outline-secondary">Lihat Toko</a>
+                              <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                                  @csrf
+                                  <button type="submit" class="btn btn-outline-danger">Sign out</button>
+                              </form>
                           </li>
                           <!--end::Menu Footer-->
                       </ul>
@@ -286,13 +272,13 @@
           <!--begin::Sidebar Brand-->
           <div class="sidebar-brand">
               <!--begin::Brand Link-->
-              <a href="./index.html" class="brand-link">
+              <a href="{{ route('admin.index') }}" class="brand-link">
                   <!--begin::Brand Image-->
-                  <img src="./dist/assets/img/AdminLTELogo.png" alt="AdminLTE Logo"
+                  <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="iStore Admin Logo"
                       class="brand-image opacity-75 shadow" />
                   <!--end::Brand Image-->
                   <!--begin::Brand Text-->
-                  <span class="brand-text fw-light">AdminLTE 4</span>
+                  <span class="brand-text fw-light">iStore Admin</span>
                   <!--end::Brand Text-->
               </a>
               <!--end::Brand Link-->
@@ -347,23 +333,57 @@
                                       </li>
                                   </ul>
                               </li>
-                              <li class="nav-item">
-                                  <a href="./index2.html" class="nav-link">
+                              <li class="nav-item {{ request()->routeIs('kategori.*') ? 'menu-open' : '' }}">
+                                  <a href="#" class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
                                       <i class="fa-solid fa-list"></i>
-                                      <p>Kategori</p>
+                                      <p>
+                                          Kategori
+                                          <i class="nav-arrow bi bi-chevron-right"></i>
+                                      </p>
                                   </a>
+                                  <ul class="nav nav-treeview ps-3">
+                                      <li class="nav-item">
+                                          <a href="{{ route('kategori.index') }}" class="nav-link {{ request()->routeIs('kategori.index') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-eye"></i>
+                                              <p>View Kategori</p>
+                                          </a>
+                                      </li>
+                                      <li class="nav-item">
+                                          <a href="{{ route('kategori.create') }}" class="nav-link {{ request()->routeIs('kategori.create') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-plus"></i>
+                                              <p>Create Kategori</p>
+                                          </a>
+                                      </li>
+                                  </ul>
                               </li>
-                              <li class="nav-item">
-                                  <a href="./index3.html" class="nav-link">
+                              <li class="nav-item {{ request()->routeIs('produk.*') ? 'menu-open' : '' }}">
+                                  <a href="#" class="nav-link {{ request()->routeIs('produk.*') ? 'active' : '' }}">
                                       <i class="fa-solid fa-box"></i>
-                                      <p>Produk</p>
+                                      <p>
+                                          Produk
+                                          <i class="nav-arrow bi bi-chevron-right"></i>
+                                      </p>
                                   </a>
+                                  <ul class="nav nav-treeview ps-3">
+                                      <li class="nav-item">
+                                          <a href="{{ route('produk.index') }}" class="nav-link {{ request()->routeIs('produk.index') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-eye"></i>
+                                              <p>View Produk</p>
+                                          </a>
+                                      </li>
+                                      <li class="nav-item">
+                                          <a href="{{ route('produk.create') }}" class="nav-link {{ request()->routeIs('produk.create') ? 'active' : '' }}">
+                                              <i class="fa-solid fa-plus"></i>
+                                              <p>Create Produk</p>
+                                          </a>
+                                      </li>
+                                  </ul>
                               </li>
                           </ul>
                       </li>
                       <li class="nav-item menu-open">
                           <a href="#" class="nav-link active">
-                              <i class="fa-solid fa-globe"></i>
+                              <i class="fa-solid fa-shield-halved"></i>
                               <p>
                                   Backend
                                   <i class="nav-arrow bi bi-chevron-right"></i>
@@ -371,21 +391,15 @@
                           </a>
                           <ul class="nav nav-treeview">
                               <li class="nav-item">
-                                  <a href="./index.html" class="nav-link active">
-                                      <i class="fa-solid fa-user"></i>
-                                      <p>Daftar User</p>
+                                  <a href="{{ route('admin.index') }}" class="nav-link {{ request()->routeIs('admin.index') ? 'active' : '' }}">
+                                      <i class="fa-solid fa-gauge"></i>
+                                      <p>Dashboard</p>
                                   </a>
                               </li>
                               <li class="nav-item">
-                                  <a href="./index2.html" class="nav-link">
-                                      <i class="nav-icon bi bi-circle"></i>
-                                      <p>Dashboard v2</p>
-                                  </a>
-                              </li>
-                              <li class="nav-item">
-                                  <a href="./index3.html" class="nav-link">
-                                      <i class="nav-icon bi bi-circle"></i>
-                                      <p>Dashboard v3</p>
+                                  <a href="{{ url('/') }}" class="nav-link">
+                                      <i class="fa-solid fa-store"></i>
+                                      <p>Lihat Storefront</p>
                                   </a>
                               </li>
                           </ul>

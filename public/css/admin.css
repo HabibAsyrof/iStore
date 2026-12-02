@@ -95,3 +95,38 @@
         font-size: 27px;
     }
 }
+
+/* ==================================
+   THEME SUPPORT - DARK MODE
+================================== */
+[data-bs-theme="dark"] .welcome-container {
+    background: #2b3035;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-bs-theme="dark"] .welcome-icon {
+    background: rgba(37, 99, 235, 0.2);
+    color: #60a5fa;
+}
+
+[data-bs-theme="dark"] .welcome-label,
+[data-bs-theme="dark"] .welcome-info i {
+    color: #60a5fa;
+}
+
+[data-bs-theme="dark"] .welcome-content h1 {
+    color: #f8fafc;
+}
+
+[data-bs-theme="dark"] .welcome-content p {
+    color: #cbd5e1;
+}
+
+[data-bs-theme="dark"] .welcome-info div {
+    color: #94a3b8;
+}
+
+[data-bs-theme="dark"] .welcome-image {
+    background: #343a40;
+    color: #f8fafc;
+}

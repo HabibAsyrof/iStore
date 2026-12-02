@@ -44,6 +44,18 @@ nav {
     flex-direction: row;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
+}
+
+.product ul a.is-active {
+    color: #1d1d1f;
+    font-weight: 700;
+}
+
+.atas .user {
+    color: #1d1d1f;
+    text-decoration: none;
+    font-size: 20px;
 }
 
 
@@ -328,62 +340,422 @@ nav {
 
 /* halaman utama */
 /* kategori */
-.kategori .kata{
-    font-family: "Poppins", sans-serif;
-    font-size: 20px;
-    padding-left: 20px;
+.kategori-section {
+    width: min(92%, 1120px);
+    margin: 0 auto 72px;
+    font-family: "Inter", sans-serif;
 }
 
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: 100%;
-    gap: 100px;
+.kategori-header {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
 }
 
-.gallery-item {
-    width: 80px;
-    height: 80px;
+.kategori-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #6e6e73;
+    margin-bottom: 6px;
+}
+
+.kategori-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1d1d1f;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.kategori-subtitle {
+    font-size: 14px;
+    color: #6e6e73;
+}
+
+.kategori-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #f5f5f7;
+    border: 1px solid #e5e5e7;
+    color: #1d1d1f;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kategori-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.kategori-card {
+    flex: 0 1 205px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
+    background: #f5f5f7;
+    border: 1px solid #ebebed;
+    border-radius: 22px;
+    padding: 16px;
+    text-decoration: none;
+    color: #1d1d1f;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
 }
 
-.gallery-item p {
-    margin-top: 8px;
-    font-size: 14px;
-    text-align: center;
-    font-family: "Poppins", sans-serif;
+.kategori-card:hover {
+    transform: translateY(-6px);
+    background: #ffffff;
+    border-color: #d2d2d7;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+.kategori-card.is-active {
+    background: #ffffff;
+    border-color: #1d1d1f;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.kategori-image-wrap {
     width: 100%;
-    max-width: 100%;
-    white-space: nowrap;
-    flex-shrink: 0;
-    width: max-content;
+    aspect-ratio: 4 / 3;
+    background: #ffffff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid #f0f0f2;
 }
 
-.gallery-item img {
+.kategori-image-wrap img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
+    transition: transform 0.35s ease;
+}
+
+.kategori-card:hover .kategori-image-wrap img {
+    transform: scale(1.06);
+}
+
+.kategori-image-fallback {
+    font-size: 36px;
+    color: #a1a1a6;
+}
+
+.kategori-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 4px;
+}
+
+.kategori-name {
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kategori-arrow {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e5e5e7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #1d1d1f;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.kategori-card:hover .kategori-arrow {
+    background: #1d1d1f;
+    border-color: #1d1d1f;
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.kategori-empty {
+    background: #f5f5f7;
+    border: 1px dashed #d2d2d7;
+    border-radius: 20px;
+    padding: 48px 24px;
+    text-align: center;
+    color: #6e6e73;
+}
+
+.kategori-empty i {
+    font-size: 32px;
+    color: #a1a1a6;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.kategori-empty p {
+    font-size: 14px;
 }
 
 /* Tablet */
 @media (max-width: 768px) {
-    .gallery {
-        grid-template-columns: repeat(4, 1fr);
+    .kategori-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .kategori-title {
+        font-size: 24px;
+    }
+
+    .kategori-grid {
+        gap: 14px;
+    }
+
+    .kategori-card {
+        flex: 0 1 170px;
     }
 }
 
 /* HP */
 @media (max-width: 480px) {
-    .gallery {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px;
+    .kategori-section {
+        margin-bottom: 48px;
+    }
+
+    .kategori-grid {
+        gap: 12px;
+    }
+
+    .kategori-card {
+        flex: 0 1 calc(50% - 6px);
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .kategori-image-wrap {
+        padding: 10px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .kategori-name {
+        font-size: 13px;
+    }
+}
+
+/* ==========================
+   PRODUK SECTION
+========================== */
+.produk-section {
+    width: min(92%, 1120px);
+    margin: 0 auto 80px;
+    font-family: "Inter", sans-serif;
+}
+
+.produk-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.produk-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #f5f5f7;
+    border: 1px solid #d2d2d7;
+    color: #1d1d1f;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.produk-reset-btn:hover {
+    background: #1d1d1f;
+    border-color: #1d1d1f;
+    color: #ffffff;
+}
+
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 22px;
+}
+
+.produk-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #ebebed;
+    border-radius: 22px;
+    padding: 16px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.produk-card:hover {
+    transform: translateY(-6px);
+    border-color: #d2d2d7;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.produk-image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #f5f5f7;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.produk-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.produk-card:hover .produk-image-wrap img {
+    transform: scale(1.05);
+}
+
+.produk-category-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e5e5e7;
+    color: #1d1d1f;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.produk-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.produk-name {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+}
+
+.produk-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #6e6e73;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.produk-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.produk-price {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d1d1f;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+.site-footer {
+    border-top: 1px solid #e5e5e7;
+    background: #f5f5f7;
+    padding: 28px 0;
+    font-family: "Inter", sans-serif;
+}
+
+.site-footer-inner {
+    width: min(92%, 1120px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.site-footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.site-footer-brand strong {
+    font-family: "Comfortaa", cursive;
+    font-size: 18px;
+    color: #1d1d1f;
+}
+
+.site-footer-brand span,
+.site-footer-meta {
+    font-size: 13px;
+    color: #6e6e73;
+}
+
+@media (max-width: 768px) {
+    .produk-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .produk-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .produk-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin — iStore</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            background: #f5f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: "Inter", sans-serif;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border: 1px solid #e5e5e7;
+            border-radius: 24px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .login-brand h1 {
+            font-family: "Comfortaa", cursive;
+            font-size: 32px;
+            color: #1d1d1f;
+        }
+        .login-brand img {
+            width: 44px;
+            height: auto;
+        }
+        .login-subtitle {
+            text-align: center;
+            color: #6e6e73;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .login-alert {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .login-alert-success {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+        .login-alert-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .login-field {
+            margin-bottom: 18px;
+        }
+        .login-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 8px;
+        }
+        .login-field input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d2d2d7;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .login-field input:focus {
+            border-color: #1d1d1f;
+            box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
+        }
+        .login-submit {
+            width: 100%;
+            padding: 13px 16px;
+            background: #1d1d1f;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .login-submit:hover {
+            background: #3a3a3c;
+            transform: translateY(-1px);
+        }
+        .login-back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            margin-top: 18px;
+            color: #6e6e73;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .login-back:hover {
+            color: #1d1d1f;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <div class="login-brand">
+            <h1>iStore</h1>
+            <img src="{{ asset('asset/logo.png') }}" alt="iStore Logo">
+        </div>
+        <p class="login-subtitle">Masuk ke Dashboard Admin iStore</p>
+
+        @if (session('success'))
+            <div class="login-alert login-alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="login-alert login-alert-error">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form action="{{ route('login.attempt') }}" method="POST">
+            @csrf
+
+            <div class="login-field">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    value="{{ old('email') }}"
+                    placeholder="admin@istore.com"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Masukkan password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-submit">
+                Masuk ke Dashboard
+            </button>
+        </form>
+
+        <a href="{{ route('home') }}" class="login-back">
+            <i class="fa-solid fa-arrow-left"></i>
+            Kembali ke Beranda Toko
+        </a>
+    </div>
+</body>
+</html>

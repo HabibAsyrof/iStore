@@ -3,15 +3,39 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Iklan;
+use App\Models\Kategori;
+use App\Models\Produk;
+
+
 class FrontendController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $selectedKategori = $request->query('kategori');
+        $search = $request->query('search');
+
         $iklan = Iklan::all();
-        return view('public.index', compact('iklan'));
+        $kategori = Kategori::all();
+
+        $produk = Produk::with('kategori')
+            ->when($selectedKategori, function ($query, $selectedKategori) {
+                $query->whereHas('kategori', function ($q) use ($selectedKategori) {
+                    $q->where('kategori_hp', 'like', "%{$selectedKategori}%");
+                });
+            })
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_produk', 'like', "%{$search}%")
+                        ->orWhere('deskripsi', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->get();
+
+        return view('public.index', compact('iklan', 'kategori', 'produk', 'selectedKategori', 'search'));
     }
 
     /**
