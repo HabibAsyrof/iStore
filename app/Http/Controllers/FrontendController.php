@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Iklan;
 use App\Models\Kategori;
 use App\Models\Produk;
@@ -59,7 +60,30 @@ class FrontendController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $produk = Produk::with('kategori')->findOrFail($id);
+        $kategori = Kategori::all();
+
+        return view('public.produk.show', compact('produk', 'kategori'));
+    }
+
+    /**
+     * Redirect authenticated users to WhatsApp to purchase the product.
+     */
+    public function buy(string $id)
+    {
+        $produk = Produk::with('kategori')->findOrFail($id);
+        $user = Auth::user();
+        $whatsappNumber = preg_replace('/\D+/', '', (string) config('services.whatsapp.number', '6281234567890'));
+        $hargaFormatted = 'Rp ' . number_format((int) $produk->harga, 0, ',', '.');
+
+        $message = "Halo JPhone, saya {$user->name} ({$user->email}) ingin membeli produk:\n"
+            . "- Produk: {$produk->nama_produk}\n"
+            . "- Harga: {$hargaFormatted}\n"
+            . 'Apakah unit masih tersedia?';
+
+        $whatsappUrl = "https://wa.me/{$whatsappNumber}?text=" . rawurlencode($message);
+
+        return redirect()->away($whatsappUrl);
     }
 
     /**

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin — iStore</title>
+    <title>Login — JPhone</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <style>
@@ -58,6 +58,11 @@
             color: #065f46;
             border: 1px solid #a7f3d0;
         }
+        .login-alert-info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
         .login-alert-error {
             background: #fef2f2;
             color: #991b1b;
@@ -102,13 +107,27 @@
             background: #3a3a3c;
             transform: translateY(-1px);
         }
+        .login-switch {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #6e6e73;
+        }
+        .login-switch a {
+            color: #1d1d1f;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .login-switch a:hover {
+            text-decoration: underline;
+        }
         .login-back {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
             width: 100%;
-            margin-top: 18px;
+            margin-top: 14px;
             color: #6e6e73;
             font-size: 13px;
             text-decoration: none;
@@ -121,14 +140,20 @@
 <body class="login-page">
     <div class="login-card">
         <div class="login-brand">
-            <h1>iStore</h1>
-            <img src="{{ asset('asset/logo.png') }}" alt="iStore Logo">
+            <h1>JPhone</h1>
+            <img src="{{ asset('asset/logo.png') }}" alt="JPhone Logo">
         </div>
-        <p class="login-subtitle">Masuk ke Dashboard Admin iStore</p>
+        <p class="login-subtitle">Masuk ke Akun JPhone</p>
 
         @if (session('success'))
             <div class="login-alert login-alert-success">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('info'))
+            <div class="login-alert login-alert-info">
+                {{ session('info') }}
             </div>
         @endif
 
@@ -148,7 +173,7 @@
                     name="email"
                     id="email"
                     value="{{ old('email') }}"
-                    placeholder="admin@istore.com"
+                    placeholder="email@example.com"
                     required
                     autofocus
                 >
@@ -166,9 +191,13 @@
             </div>
 
             <button type="submit" class="login-submit">
-                Masuk ke Dashboard
+                Masuk
             </button>
         </form>
+
+        <p class="login-switch">
+            Belum punya akun? <a href="{{ route('register') }}">Buat Akun</a>
+        </p>
 
         <a href="{{ route('home') }}" class="login-back">
             <i class="fa-solid fa-arrow-left"></i>

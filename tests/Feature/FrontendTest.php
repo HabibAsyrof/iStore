@@ -3,14 +3,15 @@
 use App\Models\Iklan;
 use App\Models\Kategori;
 use App\Models\Produk;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-test('homepage displays kategori cards and product cards', function () {
+test('homepage displays kategori cards and product cards with detail button', function () {
     Iklan::create([
         'foto' => 'iklan/banner.jpg',
-        'deskripsi' => 'Banner iStore',
+        'deskripsi' => 'Banner JPhone',
     ]);
 
     $kategori = Kategori::create([
@@ -18,7 +19,7 @@ test('homepage displays kategori cards and product cards', function () {
         'image' => 'kategori/iphone16.png',
     ]);
 
-    Produk::create([
+    $produk = Produk::create([
         'kategori_id' => $kategori->id,
         'foto' => 'produk/iphone16-pro.png',
         'nama_produk' => 'iPhone 16 Pro',
@@ -35,7 +36,12 @@ test('homepage displays kategori cards and product cards', function () {
         ->assertSee('storage/kategori/iphone16.png')
         ->assertSee('iPhone 16 Pro')
         ->assertSee('Rp 20.999.000')
-        ->assertSee('storage/produk/iphone16-pro.png');
+        ->assertSee('storage/produk/iphone16-pro.png')
+        ->assertSee('Detail')
+        ->assertSee(route('products.show', $produk))
+        ->assertSee('Produk Terjamin')
+        ->assertSee('Punya Perangkat Lama? Tukar Tambah Aja.')
+        ->assertSee('Belanja Praktis dalam 3 Langkah');
 });
 
 test('homepage can filter products by kategori and search query', function () {
@@ -93,6 +99,67 @@ test('homepage can filter products by kategori and search query', function () {
         ->assertStatus(200)
         ->assertSee('iPhone 15')
         ->assertDontSee('MacBook Air M3');
+});
+
+test('product detail page displays product info and buy button', function () {
+    $kategori = Kategori::create([
+        'kategori_hp' => 'iPhone',
+        'image' => 'kategori/iphone.png',
+    ]);
+
+    $produk = Produk::create([
+        'kategori_id' => $kategori->id,
+        'foto' => 'produk/iphone16-pro.png',
+        'nama_produk' => 'iPhone 16 Pro',
+        'deskripsi' => 'Chip A18 Pro dengan bodi titanium',
+        'harga' => 20999000,
+    ]);
+
+    $this->get(route('products.show', $produk))
+        ->assertStatus(200)
+        ->assertViewIs('public.produk.show')
+        ->assertSee('iPhone 16 Pro')
+        ->assertSee('Rp 20.999.000')
+        ->assertSee('Chip A18 Pro dengan bodi titanium')
+        ->assertSee('Beli')
+        ->assertSee(route('products.buy', $produk));
+});
+
+test('clicking buy on product detail requires login first', function () {
+    $produk = Produk::create([
+        'foto' => 'produk/iphone16-pro.png',
+        'nama_produk' => 'iPhone 16 Pro',
+        'deskripsi' => 'Chip A18 Pro',
+        'harga' => 20999000,
+    ]);
+
+    $this->get(route('products.buy', $produk))
+        ->assertRedirect(route('login'));
+});
+
+test('authenticated user clicking buy is redirected to whatsapp', function () {
+    $user = User::factory()->create([
+        'name' => 'Andi',
+        'email' => 'andi@example.com',
+        'role' => 'user',
+    ]);
+
+    $produk = Produk::create([
+        'foto' => 'produk/iphone16-pro.png',
+        'nama_produk' => 'iPhone 16 Pro',
+        'deskripsi' => 'Chip A18 Pro',
+        'harga' => 20999000,
+    ]);
+
+    $response = $this->actingAs($user)
+        ->get(route('products.buy', $produk));
+
+    $response->assertRedirect();
+    $location = $response->headers->get('Location');
+
+    expect($location)->toStartWith('https://wa.me/')
+        ->and($location)->toContain(rawurlencode('iPhone 16 Pro'))
+        ->and($location)->toContain(rawurlencode('Rp 20.999.000'));
 });
 
 test('homepage displays empty state when no kategori or produk exists', function () {

@@ -2,25 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
     /**
-     * Display the admin login form.
+     * Display the login form.
      */
     public function showLoginForm()
     {
         if (Auth::check()) {
-            return redirect()->route('admin.index');
+            return redirect()->route(Auth::user()->isAdmin() ? 'admin.index' : 'home');
         }
 
         return view('auth.login');
     }
 
     /**
-     * Authenticate an admin user.
+     * Authenticate a user or prompt registration if account is not yet in database.
      */
     public function login(Request $request)
     {
@@ -29,15 +30,64 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        if (! User::where('email', $credentials['email'])->exists()) {
+            return redirect()
+                ->route('register')
+                ->withInput(['email' => $credentials['email']])
+                ->with('info', 'Akun dengan email tersebut belum terdaftar. Silakan buat akun terlebih dahulu.');
+        }
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.index'));
+            $defaultDestination = Auth::user()->isAdmin()
+                ? route('admin.index')
+                : route('home');
+
+            return redirect()->intended($defaultDestination);
         }
 
         return back()
-            ->withErrors(['email' => 'Email atau password yang Anda masukkan salah.'])
+            ->withErrors(['email' => 'Password yang Anda masukkan salah.'])
             ->onlyInput('email');
+    }
+
+    /**
+     * Display the registration form.
+     */
+    public function showRegisterForm()
+    {
+        if (Auth::check()) {
+            return redirect()->route(Auth::user()->isAdmin() ? 'admin.index' : 'home');
+        }
+
+        return view('auth.register');
+    }
+
+    /**
+     * Register a new customer account.
+     */
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'role' => 'user',
+            'password' => $validated['password'],
+        ]);
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()
+            ->intended(route('home'))
+            ->with('success', 'Akun berhasil dibuat! Selamat datang di JPhone.');
     }
 
     /**

@@ -2,7 +2,7 @@
     <div class="lapisansatu">
         <div class="atas">
             <a href="{{ route('home') }}" class="brand text-decoration-none">
-                <h1>iStore</h1>
+                <h1>JPhone</h1>
                 <img src="{{ asset('asset/logo.png') }}" alt="Logo">
             </a>
             <div class="search">
@@ -18,14 +18,36 @@
             </div>
             <div class="tukarTambah">
                 <i class="fa-regular fa-circle-up"></i>
-                <p>Tukar & Tambah</p>
+                <a href="{{ route('tukartambah.index') }}">Tukar Tambah</a>
             </div>
-            <a href="{{ auth()->check() ? route('admin.index') : route('login') }}"
-                class="user"
-                title="{{ auth()->check() ? 'Dashboard Admin' : 'Login Admin' }}"
-                aria-label="{{ auth()->check() ? 'Dashboard Admin' : 'Login Admin' }}">
-                <i class="fa-regular fa-user"></i>
-            </a>
+            @auth
+                <div class="navbar-user-actions">
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.index') }}" class="navbar-user-pill" title="Dashboard Admin">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    @else
+                        <span class="navbar-user-pill">
+                            <i class="fa-regular fa-user"></i>
+                            <span>{{ auth()->user()->name }}</span>
+                        </span>
+                    @endif
+                    <form action="{{ route('logout') }}" method="POST" class="navbar-logout-form">
+                        @csrf
+                        <button type="submit" class="navbar-logout-btn" title="Keluar" aria-label="Keluar">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </form>
+                </div>
+            @else
+                <a href="{{ route('login') }}"
+                    class="user"
+                    title="Login"
+                    aria-label="Login">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+            @endauth
         </div>
         <div class="product">
             <ul>

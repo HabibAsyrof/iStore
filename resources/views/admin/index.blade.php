@@ -13,7 +13,7 @@
             <h1>Selamat Datang, Admin!</h1>
 
             <p>
-                Selamat datang di halaman dashboard admin iStore.
+                Selamat datang di halaman dashboard admin JPhone.
                 Kelola produk, kategori, dan data lainnya
                 dengan mudah melalui halaman ini.
             </p>
@@ -21,7 +21,7 @@
             <div class="welcome-info">
                 <div>
                     <i class="bi bi-shield-check"></i>
-                    Sistem Manajemen iStore
+                    Sistem Manajemen JPhone
                 </div>
                 <div>
                     <i class="bi bi-clock"></i>

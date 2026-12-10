@@ -10,7 +10,7 @@
     <div class="page-header">
         <h3>Edit Produk</h3>
         <p>
-            Perbarui foto, nama, kategori, harga, dan deskripsi produk iStore.
+            Perbarui foto, nama, kategori, harga, dan deskripsi produk JPhone.
         </p>
     </div>
 

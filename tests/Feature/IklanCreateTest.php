@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->actingAs(User::factory()->create());
+    $this->actingAs(User::factory()->admin()->create());
 });
 
 test('create page displays the add iklan form', function () {
@@ -40,7 +40,7 @@ test('iklan can be created with an image and deskripsi', function () {
 
     $response = $this->post(route('iklan.store'), [
         'foto' => $file,
-        'deskripsi' => 'Promo besar akhir tahun iStore',
+        'deskripsi' => 'Promo besar akhir tahun JPhone',
     ]);
 
     $response->assertRedirect(route('iklan.index'))
@@ -49,7 +49,7 @@ test('iklan can be created with an image and deskripsi', function () {
     $iklan = Iklan::first();
 
     expect($iklan)->not->toBeNull()
-        ->and($iklan->deskripsi)->toBe('Promo besar akhir tahun iStore')
+        ->and($iklan->deskripsi)->toBe('Promo besar akhir tahun JPhone')
         ->and($iklan->foto)->toStartWith('iklan/');
 
     Storage::disk('public')->assertExists($iklan->foto);

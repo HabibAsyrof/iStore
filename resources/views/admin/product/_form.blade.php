@@ -147,7 +147,7 @@
                 name="deskripsi"
                 id="deskripsi"
                 rows="4"
-                maxlength="255"
+                maxlength="1000"
                 class="form-control @error('deskripsi') is-invalid @enderror"
                 placeholder="Masukkan spesifikasi singkat atau deskripsi produk..."
                 required

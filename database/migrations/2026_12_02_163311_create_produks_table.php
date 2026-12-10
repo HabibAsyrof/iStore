@@ -16,7 +16,7 @@ return new class extends Migration
             $table->timestamps();
             $table->string('foto');
             $table->string('nama_produk');
-            $table->string('deskripsi');
+            $table->text('deskripsi');
             $table->string('harga');
         });
     }

@@ -120,7 +120,7 @@ class ProdukController extends Controller
             'kategori_id' => ['nullable', 'exists:kategoris,id'],
             'foto' => [$isUpdate ? 'nullable' : 'required', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
             'nama_produk' => ['required', 'string', 'max:255'],
-            'deskripsi' => ['required', 'string', 'max:255'],
+            'deskripsi' => ['required', 'string', 'max:10000'],
             'harga' => ['required', 'integer', 'min:0'],
         ]);
     }

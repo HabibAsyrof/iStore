@@ -122,9 +122,20 @@
    DESCRIPTION
 ========================= */
 .iklan-description {
-    max-width: 450px;
+    max-width: 500px;
     line-height: 1.6;
     color: #495057 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    /* Sembunyikan teks berlebih */
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    /* Tinggi konsisten */
+    min-height: calc(13px * 1.6 * 3);
+    max-height: calc(13px * 1.6 * 3);
 }
 
 /* =========================

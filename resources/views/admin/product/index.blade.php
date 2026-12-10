@@ -10,7 +10,7 @@
     <div class="page-header">
         <h3>Manajemen Produk</h3>
         <p>
-            Kelola daftar produk, kategori, harga, foto, dan deskripsi produk iStore.
+            Kelola daftar produk, kategori, harga, foto, dan deskripsi produk JPhone.
         </p>
     </div>
 

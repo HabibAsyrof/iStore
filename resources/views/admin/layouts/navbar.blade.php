@@ -236,7 +236,7 @@
                       <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                           <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="user-image rounded-circle shadow"
                               alt="Admin Avatar" />
-                          <span class="d-none d-xl-inline">{{ auth()->user()->name ?? 'Admin iStore' }}</span>
+                          <span class="d-none d-xl-inline">{{ auth()->user()->name ?? 'Admin JPhone' }}</span>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                           <!--begin::User Image-->
@@ -244,7 +244,7 @@
                               <img src="{{ asset('dist/assets/img/user2-160x160.jpg') }}" class="rounded-circle shadow"
                                   alt="Admin Avatar" />
                               <p>
-                                  {{ auth()->user()->name ?? 'Admin iStore' }}
+                                  {{ auth()->user()->name ?? 'Admin JPhone' }}
                                   <small>{{ auth()->user()->email ?? 'Administrator' }}</small>
                               </p>
                           </li>
@@ -274,11 +274,11 @@
               <!--begin::Brand Link-->
               <a href="{{ route('admin.index') }}" class="brand-link">
                   <!--begin::Brand Image-->
-                  <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="iStore Admin Logo"
+                  <img src="{{ asset('dist/assets/img/AdminLTELogo.png') }}" alt="JPhone Admin Logo"
                       class="brand-image opacity-75 shadow" />
                   <!--end::Brand Image-->
                   <!--begin::Brand Text-->
-                  <span class="brand-text fw-light">iStore Admin</span>
+                  <span class="brand-text fw-light">JPhone Admin</span>
                   <!--end::Brand Text-->
               </a>
               <!--end::Brand Link-->
@@ -378,6 +378,12 @@
                                           </a>
                                       </li>
                                   </ul>
+                              </li>
+                              <li class="nav-item">
+                                  <a href="{{ route('admin.tukartambah.index') }}" class="nav-link {{ request()->routeIs('admin.tukartambah.*') ? 'active' : '' }}">
+                                      <i class="fa-solid fa-arrows-rotate"></i>
+                                      <p>Tukar Tambah</p>
+                                  </a>
                               </li>
                           </ul>
                       </li>

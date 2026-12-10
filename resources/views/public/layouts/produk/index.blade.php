@@ -2,7 +2,7 @@
     <div class="produk-header">
         <div>
             <span class="kategori-eyebrow">KATALOG TERBARU</span>
-            <h2 class="kategori-title">Produk iStore</h2>
+            <h2 class="kategori-title">Produk JPhone</h2>
             <p class="kategori-subtitle">
                 @if (!empty($selectedKategori) || !empty($search))
                     Menampilkan hasil
@@ -54,6 +54,10 @@
                             <span class="produk-price">
                                 Rp {{ number_format((int) $item->harga, 0, ',', '.') }}
                             </span>
+                            <a href="{{ route('products.show', $item) }}" class="produk-detail-btn">
+                                Detail
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </article>
